@@ -122,7 +122,7 @@ app.use(maintenanceGuard());
 // Static assets in /public
 const publicDir = path.join(__dirname, '..', 'public');
 if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
-app.use(express.static(publicDir, { maxAge: '1d' }));
+app.use(express.static(publicDir, { maxAge: 0, etag: true, lastModified: true }));
 
 // HTML pages in /views
 const viewsDir = path.join(__dirname, '..', 'views');
@@ -131,6 +131,7 @@ if (!fs.existsSync(viewsDir)) fs.mkdirSync(viewsDir, { recursive: true });
 const sendView = (rel) => (req, res, next) => {
   const filePath = path.join(viewsDir, rel);
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    res.set('Cache-Control', 'no-cache');
     return res.sendFile(filePath);
   }
   next();
@@ -162,8 +163,10 @@ app.get(/^\/(?!api).*/, (req, res, next) => {
   const cleanPath = req.path.replace(/^\//, '');
   const candidate = path.join(viewsDir, cleanPath);
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+    res.set('Cache-Control', 'no-cache');
     return res.sendFile(candidate);
   }
+  res.set('Cache-Control', 'no-cache');
   res.sendFile(path.join(viewsDir, 'index.html'));
 });
 
