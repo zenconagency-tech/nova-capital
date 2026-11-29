@@ -28,6 +28,86 @@
     );
   }
 
+  const heroBalance = {
+    label: document.getElementById('heroBalanceLabel'),
+    value: document.getElementById('heroBalanceValue'),
+    delta: document.getElementById('heroBalanceDelta'),
+    footNote: document.getElementById('heroFootNote'),
+    footCta: document.getElementById('heroFootCta'),
+    rows: Array.from(document.querySelectorAll('#heroWatchlist .watch-row')),
+  };
+
+  const signedOutBalance = () => {
+    if (!heroBalance.label || !heroBalance.value || !heroBalance.delta) return;
+    heroBalance.label.textContent = 'Account balance';
+    heroBalance.value.textContent = '—';
+    heroBalance.delta.textContent = 'Sign in to view your balance';
+    heroBalance.delta.className = 'delta muted';
+    if (heroBalance.footNote) heroBalance.footNote.textContent = 'Live market data';
+    if (heroBalance.footCta) {
+      heroBalance.footCta.textContent = 'View markets →';
+      heroBalance.footCta.setAttribute('href', '#markets');
+    }
+  };
+
+  const renderHeroWatchlist = (tickers = []) => {
+    const bySymbol = new Map(tickers.map((t) => [t.symbol, t]));
+    heroBalance.rows.forEach((row) => {
+      const ticker = bySymbol.get(row.dataset.symbol);
+      if (!ticker) return;
+      const precision = ticker.assetClass === 'forex' || ticker.price < 1 ? 4 : 2;
+      const priceEl = row.querySelector('.watch-px');
+      const changeEl = row.querySelector('.watch-chg');
+      if (priceEl) priceEl.textContent = NovaFormat.price(ticker.price, precision);
+      if (changeEl) {
+        changeEl.textContent = NovaFormat.pct(ticker.changePct);
+        changeEl.className = 'watch-chg ' + (ticker.changePct >= 0 ? 'up' : 'down');
+      }
+    });
+  };
+
+  const refreshHeroBalance = async () => {
+    if (!heroBalance.value) return;
+    if (!NovaAPI.getToken()) {
+      signedOutBalance();
+      return;
+    }
+    try {
+      const { data: { summary = {} } } = await NovaAPI.portfolio();
+      const equity = Number(summary.equity);
+      const pnl = Number(summary.pnl) || 0;
+      const pnlPct = Number(summary.pnl_pct) || 0;
+      if (!Number.isFinite(equity)) return;
+      const pnlText = `${pnl < 0 ? '-' : '+'}${NovaFormat.price(Math.abs(pnl))}`;
+      heroBalance.label.textContent = 'Portfolio equity';
+      heroBalance.value.textContent = NovaFormat.price(equity);
+      heroBalance.delta.textContent = `Open P&L ${NovaFormat.pct(pnlPct)} · ${pnlText}`;
+      heroBalance.delta.className = 'delta' + (pnl >= 0 ? '' : ' down');
+      if (heroBalance.footNote) heroBalance.footNote.textContent = 'Portfolio updates live';
+      if (heroBalance.footCta) {
+        heroBalance.footCta.textContent = 'Open portfolio →';
+        heroBalance.footCta.setAttribute('href', '/portfolio');
+      }
+    } catch (e) {
+      if (e.status === 401) {
+        NovaAPI.setToken(null);
+        signedOutBalance();
+      }
+    }
+  };
+
+  const refreshHeroOverview = async () => {
+    try {
+      const { data: { tickers = [] } } = await NovaAPI.tickers();
+      renderHeroWatchlist(tickers);
+    } catch (e) {
+      console.warn('hero watchlist failed', e);
+    }
+    await refreshHeroBalance();
+  };
+  refreshHeroOverview();
+  setInterval(refreshHeroOverview, 8000);
+
   // ----- Market category cards: live meta + click handler -----
   const labels = {
     crypto:    { name: 'Crypto',   sample: 'BTC',  unit: 'tokens' },

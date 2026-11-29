@@ -78,7 +78,7 @@
         </div>
       </div>
 
-      <div class="hero-showcase" aria-hidden="true">
+      <div class="hero-showcase" id="heroOverview" role="group" aria-label="Live account overview">
         <div class="showcase-glow"></div>
         <div class="product-window">
           <div class="window-top">
@@ -88,18 +88,18 @@
           </div>
           <div class="window-body">
             <div class="window-balance">
-              <span class="l">Demo balance</span>
-              <strong class="v">$128,450.80</strong>
-              <span class="delta">+$2,840.20 today</span>
+              <span class="l" id="heroBalanceLabel">Account balance</span>
+              <strong class="v" id="heroBalanceValue">—</strong>
+              <span class="delta muted" id="heroBalanceDelta">Sign in to view your balance</span>
             </div>
-            <div class="window-watchlist">
-              <div class="watch-head"><span>Watchlist</span><span>24h</span></div>
-              <div class="watch-row"><span class="watch-sym">BTC</span><span class="watch-px">$67,420</span><span class="watch-chg up">+2.4%</span></div>
-              <div class="watch-row"><span class="watch-sym">AAPL</span><span class="watch-px">$214.08</span><span class="watch-chg up">+1.1%</span></div>
-              <div class="watch-row"><span class="watch-sym">XAU</span><span class="watch-px">$2,342.60</span><span class="watch-chg down">-0.6%</span></div>
-              <div class="watch-row"><span class="watch-sym">EURUSD</span><span class="watch-px">1.0842</span><span class="watch-chg up">+0.3%</span></div>
+            <div class="window-watchlist" id="heroWatchlist">
+              <div class="watch-head"><span>Live watchlist</span><span>24h</span></div>
+              <div class="watch-row" data-symbol="BTC"><span class="watch-sym">BTC</span><span class="watch-px">—</span><span class="watch-chg">—</span></div>
+              <div class="watch-row" data-symbol="AAPL"><span class="watch-sym">AAPL</span><span class="watch-px">—</span><span class="watch-chg">—</span></div>
+              <div class="watch-row" data-symbol="XAU"><span class="watch-sym">XAU</span><span class="watch-px">—</span><span class="watch-chg">—</span></div>
+              <div class="watch-row" data-symbol="EURUSD"><span class="watch-sym">EURUSD</span><span class="watch-px">—</span><span class="watch-chg">—</span></div>
             </div>
-            <div class="window-foot"><span>Funds ready to invest</span><span class="window-cta">Invest now →</span></div>
+            <div class="window-foot"><span id="heroFootNote">Live market data</span><a href="#markets" class="window-cta" id="heroFootCta">View markets →</a></div>
           </div>
         </div>
         <div class="showcase-chip chip-one"><span class="chip-dot"></span> Instant deposits</div>
