@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/styles.css?v=5" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300D4FF'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Inter,sans-serif' font-size='18' font-weight='800' fill='%230A0B0E' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
   <style>
     .dash-tabs {
@@ -501,9 +501,9 @@
     </div>
   </footer>
 
-  <script src="/js/api.js"></script>
-  <script src="/js/format.js"></script>
-  <script src="/js/toast.js"></script>
+  <script src="/js/api.js?v=5"></script>
+  <script src="/js/format.js?v=5"></script>
+  <script src="/js/toast.js?v=5"></script>
   <script>
     /* ============================================================
        Auth gate — redirect to login if no token
@@ -568,6 +568,7 @@
        Auth-aware shell
        ============================================================ */
     let currentUser = null;
+    let availableBalance = 0;
     const requireAuth = async () => {
       try {
         const { data: { user } } = await NovaAPI.me();
@@ -578,7 +579,6 @@
         document.getElementById('pFullName').value = user.full_name || '';
         document.getElementById('pEmail').value = user.email;
         document.getElementById('pTier').value = (user.account_tier || 'free').toUpperCase();
-        document.getElementById('pBalance').value = NovaFormat.price(user.balance);
         return user;
       } catch (e) {
         if (e.status === 401) { NovaAPI.setToken(null); location.replace('/login'); }
@@ -592,13 +592,17 @@
     const renderOverview = async () => {
       try {
         const { data: { summary = {}, holdings = [] } } = await NovaAPI.portfolio();
-        const balance = Number(currentUser.balance) || 0;
+        const balance = Number(summary.cash) || 0;
+        availableBalance = balance;
+        if (currentUser) currentUser.balance = balance;
         const invested = Number(summary.invested) || 0;
         const pnl = Number(summary.pnl) || 0;
         const equity = balance + invested;
 
+        document.getElementById('kBalance').textContent = NovaFormat.price(balance);
         document.getElementById('kAvailableBalance').textContent = NovaFormat.price(balance);
         document.getElementById('wdAvailable').textContent = NovaFormat.price(balance);
+        document.getElementById('pBalance').value = NovaFormat.price(balance);
         document.getElementById('kHoldingsValue').textContent = NovaFormat.price(invested);
         document.getElementById('kTotalEquity').textContent = NovaFormat.price(equity);
         const pnlEl = document.getElementById('kUnrealizedPnl');
@@ -693,7 +697,7 @@
       const btn = document.getElementById('wdSubmitBtn');
 
       if (!amount || amount <= 0) return NovaToast.warning('Enter a valid amount.');
-      if (amount > Number(currentUser.balance)) return NovaToast.error('Amount exceeds your available balance.');
+      if (amount > availableBalance) return NovaToast.error('Amount exceeds your available balance.');
 
       btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
       try {
