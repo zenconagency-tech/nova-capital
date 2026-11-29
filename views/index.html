@@ -27,16 +27,16 @@
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="#markets">Markets</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#invest">Invest</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <a href="/login" class="btn btn-ghost">Login</a>
         <a href="/register" class="btn btn-primary">Get Started</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
@@ -50,32 +50,60 @@
     </div>
   </div>
 
+  <main>
   <!-- ============== HERO ============== -->
   <section class="hero">
     <div class="container hero-grid">
-      <div class="fade-in">
-        <span class="eyebrow"><span class="dot"></span> Markets are open · live</span>
+      <div class="hero-copy fade-in">
+        <span class="eyebrow"><span class="dot"></span> One account. Every market.</span>
         <h1 id="heroHeadline">
           Invest in <span class="grad">everything</span>.<br/>
           Own your financial future.
         </h1>
         <p class="lead" id="heroSubtext">
           Trade crypto, stocks, futures, forex and commodities from one premium dashboard.
-          Zero commission. Real-time analytics. AI-powered insights — built for serious investors.
+          Zero commission, transparent plans and tools built for every level.
         </p>
         <div class="hero-cta">
           <a href="/register" class="btn btn-primary btn-lg">Start trading free
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
-          <a href="#markets" class="btn btn-secondary btn-lg">Explore markets</a>
+          <a href="#invest" class="btn btn-secondary btn-lg">Explore plans</a>
         </div>
 
         <div class="hero-stats">
-          <div class="hero-stat"><div class="v">$2.4B+</div><div class="l">Volume 24h</div></div>
-          <div class="hero-stat"><div class="v">820k+</div><div class="l">Active traders</div></div>
-          <div class="hero-stat"><div class="v">120+</div><div class="l">Markets</div></div>
-          <div class="hero-stat"><div class="v">4.9★</div><div class="l">App rating</div></div>
+          <div class="hero-stat"><div class="v">5</div><div class="l">Markets</div></div>
+          <div class="hero-stat"><div class="v">0%</div><div class="l">Commission</div></div>
+          <div class="hero-stat"><div class="v">24/7</div><div class="l">Access</div></div>
         </div>
+      </div>
+
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="showcase-glow"></div>
+        <div class="product-window">
+          <div class="window-top">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="window-title">Nova / Overview</span>
+            <span class="window-live"><span></span> Live</span>
+          </div>
+          <div class="window-body">
+            <div class="window-balance">
+              <span class="l">Demo balance</span>
+              <strong class="v">$128,450.80</strong>
+              <span class="delta">+$2,840.20 today</span>
+            </div>
+            <div class="window-watchlist">
+              <div class="watch-head"><span>Watchlist</span><span>24h</span></div>
+              <div class="watch-row"><span class="watch-sym">BTC</span><span class="watch-px">$67,420</span><span class="watch-chg up">+2.4%</span></div>
+              <div class="watch-row"><span class="watch-sym">AAPL</span><span class="watch-px">$214.08</span><span class="watch-chg up">+1.1%</span></div>
+              <div class="watch-row"><span class="watch-sym">XAU</span><span class="watch-px">$2,342.60</span><span class="watch-chg down">-0.6%</span></div>
+              <div class="watch-row"><span class="watch-sym">EURUSD</span><span class="watch-px">1.0842</span><span class="watch-chg up">+0.3%</span></div>
+            </div>
+            <div class="window-foot"><span>Funds ready to invest</span><span class="window-cta">Invest now →</span></div>
+          </div>
+        </div>
+        <div class="showcase-chip chip-one"><span class="chip-dot"></span> Instant deposits</div>
+        <div class="showcase-chip chip-two">Simple plans <span>✓</span></div>
       </div>
     </div>
   </section>
@@ -138,154 +166,30 @@
     </div>
   </section>
 
-  <!-- ============== PORTFOLIO DASHBOARD ============== -->
-  <section class="section" id="portfolio">
+  <section class="section" id="how">
     <div class="container">
       <div class="section-title">
-        <span class="eyebrow">Portfolio</span>
-        <h2>Your portfolio at a glance</h2>
-        <p>Track every position, allocation and P&L — across every asset class — in one clean dashboard.</p>
+        <span class="eyebrow">How it works</span>
+        <h2>From signup to your first investment.</h2>
+        <p>Three simple steps. No charts to configure, no jargon to learn.</p>
       </div>
 
-      <div class="portfolio-grid">
-        <div class="card">
-          <div class="portfolio-summary" id="portfolioSummary">
-            <div class="item"><div class="l">Equity</div><div class="v mono" id="pfEquity">$0.00</div></div>
-            <div class="item"><div class="l">Total P&amp;L</div><div class="v mono profit" id="pfPnl">$0.00</div></div>
-            <div class="item"><div class="l">Return</div><div class="v mono profit" id="pfPnlPct">0.00%</div></div>
-          </div>
-
-          <h3 style="margin:0 0 12px; font-size:15px; color:var(--text-0);">Holdings</h3>
-          <div style="overflow-x:auto;">
-            <table class="holdings-table" id="holdingsTable">
-              <thead>
-                <tr>
-                  <th>Asset</th>
-                  <th class="num">Quantity</th>
-                  <th class="num">Avg cost</th>
-                  <th class="num">Price</th>
-                  <th class="num">Value</th>
-                  <th class="num">P&amp;L</th>
-                </tr>
-              </thead>
-              <tbody id="holdingsBody">
-                <tr><td colspan="6" class="text-dim center" style="padding:24px;">Sign in to see your portfolio.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== FEATURES ============== -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-title">
-        <span class="eyebrow">Why Nova</span>
-        <h2>Built for the next era of investors</h2>
-        <p>Every feature you need. Nothing you don't. Lightning fast, beautifully designed.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="card card-hover feature-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Bank-grade security</h3>
-          <p>Cold-storage custody, 2FA, biometric login and SOC2-compliant infrastructure keep every asset safe.</p>
-        </div>
-        <div class="card card-hover feature-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <h3>Zero commission</h3>
-          <p>No commissions on stocks, options or crypto trades. Tight spreads, transparent fees.</p>
-        </div>
-        <div class="card card-hover feature-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Real-time analytics</h3>
-          <p>Streaming market data, sub-millisecond order routing and 50+ technical indicators — built for speed.</p>
-        </div>
-        <div class="card card-hover feature-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
-          </div>
-          <h3>AI-powered insights</h3>
-          <p>Personalised signals, sentiment analysis and risk alerts — generated for your portfolio in real time.</p>
-        </div>
-        <div class="card card-hover feature-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          </div>
-          <h3>Multi-asset platform</h3>
-          <p>Crypto, stocks, futures, forex and commodities. One login. One portfolio. Endless possibilities.</p>
-        </div>
-        <div class="card card-hover feature-card">
-          <div class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3>24/7 markets</h3>
-          <p>Crypto never sleeps, and neither do we. Trade any time, with award-winning support around the clock.</p>
-        </div>
-      </div>
-
-      <div class="cta-banner">
-        <h2>Ready to invest smarter?</h2>
-        <p>Open a free account in under 2 minutes. No credit card required.</p>
-        <div class="actions">
-          <a href="/register" class="btn btn-primary btn-lg">Create free account</a>
-          <a href="#invest" class="btn btn-secondary btn-lg">Explore plans</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== TESTIMONIALS ============== -->
-  <section class="section" id="testimonials">
-    <div class="container">
-      <div class="section-title">
-        <span class="eyebrow">Loved by traders</span>
-        <h2>Trusted by 820,000+ investors</h2>
-        <p>From first-time investors to professional traders, Nova is the platform of choice.</p>
-      </div>
-
-      <div class="testimonials-grid">
-        <div class="card testimonial">
-          <div class="stars">★★★★★</div>
-          <p>"I've used every major platform out there. Nova is the first one that actually feels premium — fast, beautiful, and the AI insights have genuinely improved my returns."</p>
-          <div class="author">
-            <div class="av">SM</div>
-            <div>
-              <div class="nm">Sarah Mitchell</div>
-              <div class="role">Full-time trader · Austin, TX</div>
-            </div>
-          </div>
-        </div>
-        <div class="card testimonial">
-          <div class="stars">★★★★★</div>
-          <p>"Zero commission on stocks and the cleanest UI I've ever used. The portfolio dashboard alone is worth switching for. Customer support is responsive and actually helpful."</p>
-          <div class="author">
-            <div class="av">DR</div>
-            <div>
-              <div class="nm">David Rosen</div>
-              <div class="role">Hedge fund analyst · London</div>
-            </div>
-          </div>
-        </div>
-        <div class="card testimonial">
-          <div class="stars">★★★★★</div>
-          <p>"I was skeptical about an 'AI' platform, but the risk alerts have saved me from several bad trades. It's like having a quant in your pocket 24/7. Highly recommend."</p>
-          <div class="author">
-            <div class="av">AC</div>
-            <div>
-              <div class="nm">Aiko Chen</div>
-              <div class="role">Retail investor · Singapore</div>
-            </div>
-          </div>
-        </div>
+      <div class="steps-grid">
+        <article class="card card-hover step-card">
+          <div class="step-num">01</div>
+          <h3>Create your account</h3>
+          <p>Register in minutes and verify your details securely.</p>
+        </article>
+        <article class="card card-hover step-card">
+          <div class="step-num">02</div>
+          <h3>Choose a plan</h3>
+          <p>Pick the amount and duration that fit your goals. Rates are shown upfront.</p>
+        </article>
+        <article class="card card-hover step-card">
+          <div class="step-num">03</div>
+          <h3>Watch it grow</h3>
+          <p>Follow your investment from your dashboard and withdraw when it matures.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -296,10 +200,44 @@
       <div class="section-title">
         <span class="eyebrow">Invest</span>
         <h2>Investment plans built for growth</h2>
-        <p>Choose a plan that matches your capital and goals. Earn daily ROI with auto-compounding. All plans are adjustable by the admin.</p>
+        <p>Choose a plan that matches your capital and goals. Every rate and duration is shown upfront.</p>
       </div>
       <div class="plan-cards" id="landingPlanCards">
-        <div class="text-dim center" style="padding:24px;">Loading plans…</div>
+        <article class="plan-card">
+          <h4 class="plan-name">Starter</h4>
+          <div class="plan-range">$500 – $1,999</div>
+          <div class="plan-roi"><span class="roi-pct">1.2%</span><span class="roi-lbl">Daily ROI · 30 days</span></div>
+          <ul class="plan-features"><li>Basic support</li><li>Weekly reports</li></ul>
+          <a href="/register" class="btn btn-secondary btn-block">Get started</a>
+        </article>
+        <article class="plan-card">
+          <h4 class="plan-name">Silver</h4>
+          <div class="plan-range">$2,000 – $4,999</div>
+          <div class="plan-roi"><span class="roi-pct">1.8%</span><span class="roi-lbl">Daily ROI · 60 days</span></div>
+          <ul class="plan-features"><li>Priority support</li><li>Daily reports</li><li>Auto-compounding</li></ul>
+          <a href="/register" class="btn btn-secondary btn-block">Get started</a>
+        </article>
+        <article class="plan-card">
+          <h4 class="plan-name">Gold</h4>
+          <div class="plan-range">$5,000 – $9,999</div>
+          <div class="plan-roi"><span class="roi-pct">2.5%</span><span class="roi-lbl">Daily ROI · 90 days</span></div>
+          <ul class="plan-features"><li>Dedicated manager</li><li>Daily reports</li><li>Referral bonus</li></ul>
+          <a href="/register" class="btn btn-primary btn-block">Invest now</a>
+        </article>
+        <article class="plan-card">
+          <h4 class="plan-name">Platinum</h4>
+          <div class="plan-range">$10,000 – $20,000</div>
+          <div class="plan-roi"><span class="roi-pct">3.5%</span><span class="roi-lbl">Daily ROI · 180 days</span></div>
+          <ul class="plan-features"><li>VIP manager</li><li>Priority withdrawals</li><li>Referral bonus</li></ul>
+          <a href="/register" class="btn btn-secondary btn-block">Invest now</a>
+        </article>
+        <article class="plan-card">
+          <h4 class="plan-name">Diamond</h4>
+          <div class="plan-range">$20,001+</div>
+          <div class="plan-roi"><span class="roi-pct">5%</span><span class="roi-lbl">Daily ROI · 365 days</span></div>
+          <ul class="plan-features"><li>VIP manager</li><li>Priority withdrawals</li><li>Exclusive signals</li></ul>
+          <a href="/register" class="btn btn-secondary btn-block">Invest now</a>
+        </article>
       </div>
       <div class="cta-banner" style="margin-top:32px;">
         <h2>Ready to grow your capital?</h2>
@@ -312,6 +250,54 @@
     </div>
   </section>
 
+  <!-- ============== TESTIMONIALS ============== -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Loved by traders</span>
+        <h2>What our investors say</h2>
+        <p>From first-time investors to active traders, here is what they tell us.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="card testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Nova made it simple to keep crypto, stocks and forex in one place. The layout is clean and I always know exactly where my money is."</p>
+          <div class="author">
+            <div class="av">SM</div>
+            <div>
+              <div class="nm">Sarah Mitchell</div>
+              <div class="role">Investor · Austin, TX</div>
+            </div>
+          </div>
+        </div>
+        <div class="card testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"The investment plans are straightforward and support has been responsive whenever I needed help. It feels like a proper premium platform."</p>
+          <div class="author">
+            <div class="av">DR</div>
+            <div>
+              <div class="nm">David Rosen</div>
+              <div class="role">Analyst · London</div>
+            </div>
+          </div>
+        </div>
+        <div class="card testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"I started with the Starter plan and moved up after a few months. Clear rates, no surprises, and the dashboard is easy to use every day."</p>
+          <div class="author">
+            <div class="av">AC</div>
+            <div>
+              <div class="nm">Aiko Chen</div>
+              <div class="role">Retail investor · Singapore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
   <!-- ============== FOOTER ============== -->
   <footer class="footer">
     <div class="container">
@@ -321,7 +307,7 @@
             <span class="logo-mark"></span>
             <span>Nova<span style="color:var(--accent)">.</span></span>
           </a>
-          <p class="tag">Premium investment platform. Trade smarter across 120+ global markets.</p>
+          <p class="tag">Premium investment platform. Trade smarter across five asset classes.</p>
           <div class="socials">
             <a href="#" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
             <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8 19H5V8h3v11zM6.5 6.73c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zM20 19h-3v-5.6c0-3.37-4-3.11-4 0V19h-3V8h3v1.77c1.4-2.59 7-2.78 7 2.48V19z"/></svg></a>
@@ -334,7 +320,7 @@
           <h4>Product</h4>
           <ul>
             <li><a href="#markets">Markets</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#how">How it works</a></li>
             <li><a href="#invest">Invest</a></li>
           </ul>
         </div>
@@ -387,7 +373,6 @@
   <script src="/js/format.js"></script>
   <script src="/js/toast.js"></script>
   <script src="/js/ticker.js"></script>
-  <script src="/js/portfolio.js"></script>
   <script src="/js/main.js"></script>
 </body>
 </html>

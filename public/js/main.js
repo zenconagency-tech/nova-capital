@@ -16,25 +16,17 @@
   onScroll();
 
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
     navLinks.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => navLinks.classList.remove('open'))
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      })
     );
   }
-
-  // ----- Smooth scroll for in-page anchors (offset for fixed navbar) -----
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      const offset = 130;
-      const y = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    });
-  });
 
   // ----- Market category cards: live meta + click handler -----
   const labels = {
@@ -110,7 +102,7 @@
     let settings;
     try {
       const { data } = await NovaAPI.publicSettings();
-      settings = data && data.settings;
+      settings = data || null;
     } catch (_) { return; }
     if (!settings) return;
 
@@ -143,26 +135,31 @@
     if (!planContainer) return;
     try {
       const { data: { plans = [] } } = await NovaAPI.investmentPlans();
+      if (!Array.isArray(plans)) return;
       if (!plans.length) {
         planContainer.innerHTML = '<div class="text-dim center" style="padding:24px;">No investment plans available.</div>';
         return;
       }
       planContainer.innerHTML = plans.map((p) => {
         const features = Array.isArray(p.features) ? p.features : [];
-        return `<div class="plan-card">
+        const roi = Number(p.daily_roi);
+        const days = Number(p.duration_days);
+        const min = Number(p.min_amount);
+        const hasMax = p.max_amount !== null && p.max_amount !== undefined && p.max_amount !== '';
+        const max = hasMax ? Number(p.max_amount) : null;
+        const range = `$${Number.isFinite(min) ? min.toLocaleString() : '—'}${hasMax && Number.isFinite(max) ? ' – $' + max.toLocaleString() : '+'}`;
+        return `<article class="plan-card">
           <h4 class="plan-name">${escapeHtml(p.name)}</h4>
-          <div class="plan-range">$${Number(p.min_amount).toLocaleString()}${p.max_amount ? ' – $' + Number(p.max_amount).toLocaleString() : '+'}</div>
-          <div class="plan-roi"><span class="roi-pct">${p.daily_roi}%</span><span class="roi-lbl">Daily ROI</span></div>
-          <div class="plan-duration">${p.duration_days} days</div>
+          <div class="plan-range">${escapeHtml(range)}</div>
+          <div class="plan-roi"><span class="roi-pct">${Number.isFinite(roi) ? roi : '—'}%</span><span class="roi-lbl">Daily ROI · ${Number.isFinite(days) ? days : '—'} days</span></div>
           <ul class="plan-features">
             ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
           </ul>
-          <a href="/register" class="btn btn-primary btn-block">Invest Now</a>
-        </div>`;
+          <a href="/register" class="btn btn-secondary btn-block">Get started</a>
+        </article>`;
       }).join('');
     } catch (e) {
       console.warn('[landing] failed to load plans:', e.message);
-      planContainer.innerHTML = '<div class="text-dim center" style="padding:24px;">Unable to load investment plans. Please refresh the page.</div>';
     }
   };
   loadLandingPlans();

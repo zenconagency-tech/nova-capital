@@ -752,7 +752,9 @@
     $('#planMin').value = isEdit ? plan.min_amount : '';
     $('#planMax').value = isEdit && plan.max_amount ? plan.max_amount : '';
     $('#planRoi').value = isEdit ? plan.daily_roi : '';
-    $('#planDuration').value = isEdit ? plan.duration_days : '';
+    const duration = $('#planDuration');
+    duration.value = isEdit ? String(plan.duration_days) : '30';
+    if (!duration.value) duration.value = '30';
     $('#planFeatures').value = isEdit && Array.isArray(plan.features) ? plan.features.join('\n') : '';
     $('#planActive').checked = isEdit ? plan.is_active : true;
     planModal.classList.add('open');

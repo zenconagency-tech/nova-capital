@@ -254,7 +254,7 @@ router.post(
     body('minAmount').isFloat({ gt: 0 }),
     body('maxAmount').optional({ values: 'null' }).isFloat({ gt: 0 }),
     body('dailyRoi').isFloat({ gt: 0 }),
-    body('durationDays').isInt({ gt: 0 }),
+    body('durationDays').isIn(['30', '60', '90', '180', '365']),
     body('features').optional().isArray(),
     body('isActive').optional().isBoolean(),
   ],

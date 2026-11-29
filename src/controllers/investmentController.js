@@ -3,6 +3,14 @@ const { sendOk, sendCreated, HttpError } = require('../utils/http');
 
 const DEFAULT_ROI = { 30: 5, 60: 12, 90: 22, 180: 40, 365: 60 };
 
+const DEFAULT_PLANS = [
+  { id: 'starter', name: 'Starter', min_amount: 500, max_amount: 1999, daily_roi: 1.2, duration_days: 30, is_active: true, features: ['Basic support', 'Weekly reports'] },
+  { id: 'silver', name: 'Silver', min_amount: 2000, max_amount: 4999, daily_roi: 1.8, duration_days: 60, is_active: true, features: ['Priority support', 'Daily reports', 'Auto-compounding'] },
+  { id: 'gold', name: 'Gold', min_amount: 5000, max_amount: 9999, daily_roi: 2.5, duration_days: 90, is_active: true, features: ['Dedicated manager', 'Daily reports', 'Auto-compounding', 'Referral bonus'] },
+  { id: 'platinum', name: 'Platinum', min_amount: 10000, max_amount: 20000, daily_roi: 3.5, duration_days: 180, is_active: true, features: ['VIP manager', 'Real-time reports', 'Auto-compounding', 'Priority withdrawals', 'Referral bonus'] },
+  { id: 'diamond', name: 'Diamond', min_amount: 20001, max_amount: null, daily_roi: 5, duration_days: 365, is_active: true, features: ['VIP manager', 'Real-time reports', 'Auto-compounding', 'Priority withdrawals', 'Referral bonus', 'Exclusive signals'] },
+];
+
 async function getRoiRates() {
   const stored = await SiteSettings.get('investment_roi', DEFAULT_ROI);
   if (stored && typeof stored === 'object') return stored;
@@ -12,8 +20,15 @@ async function getRoiRates() {
 module.exports = {
   async listPlans(req, res) {
     res.set('Cache-Control', 'no-store, max-age=0');
-    const plans = await InvestmentPlans.listAll();
-    return sendOk(res, { plans: plans.filter((p) => p.is_active) });
+    let plans;
+    try {
+      plans = await InvestmentPlans.listAll();
+    } catch (e) {
+      console.warn('[plans] using default plans:', e.message);
+      plans = DEFAULT_PLANS;
+    }
+    const active = Array.isArray(plans) ? plans.filter((p) => p.is_active) : [];
+    return sendOk(res, { plans: active });
   },
 
   async listMyInvestments(req, res) {

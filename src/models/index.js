@@ -454,6 +454,11 @@ const Admin = {
 // ---------------------------------------------------------------------------
 // Site Settings (key-value store)
 // ---------------------------------------------------------------------------
+const parseSettingValue = (value) => {
+  if (typeof value !== 'string' || !/^\s*[\[{]/.test(value)) return value;
+  try { return JSON.parse(value); } catch (_) { return value; }
+};
+
 const SiteSettings = {
   async get(key, fallback = null) {
     const { data, error } = await useAdmin()
@@ -463,7 +468,7 @@ const SiteSettings = {
       .maybeSingle();
     if (error) throw error;
     if (!data) return fallback;
-    return data.value;
+    return parseSettingValue(data.value);
   },
 
   async getAll() {
@@ -472,7 +477,7 @@ const SiteSettings = {
       .select('key, value, updated_at');
     if (error) throw error;
     const out = {};
-    for (const row of data || []) out[row.key] = row.value;
+    for (const row of data || []) out[row.key] = parseSettingValue(row.value);
     return out;
   },
 
