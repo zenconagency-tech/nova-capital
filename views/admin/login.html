@@ -77,35 +77,41 @@
   <script src="/js/api.js"></script>
   <script src="/js/toast.js"></script>
   <script>
-    // already signed in? jump to dashboard
-    if (NovaAPI.getAdminToken()) {
-      NovaAPI.adminMe()
-        .then(({ data }) => { if (data && data.admin) location.replace('/admin/dashboard'); })
-        .catch(() => NovaAPI.setAdminToken(null));
-    }
-
-    const form = document.getElementById('adminLoginForm');
-    const alertEl = document.getElementById('alert');
-    const btn = document.getElementById('submitBtn');
-    const showAlert = (type, msg) => { alertEl.innerHTML = `<div class="alert ${type}">${msg}</div>`; };
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      alertEl.innerHTML = '';
-      const username = form.username.value.trim();
-      const password = form.password.value;
-      if (!username || !password) return showAlert('error', 'Enter your credentials.');
-      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Authenticating…';
-      try {
-        const { data } = await NovaAPI.adminLogin({ username, password });
-        NovaAPI.setAdminToken(data.token);
-        NovaToast.success('Signed in. Welcome back.');
-        setTimeout(() => location.replace('/admin/dashboard'), 200);
-      } catch (err) {
-        showAlert('error', err.message || 'Sign-in failed');
-        btn.disabled = false; btn.textContent = 'Sign in';
+    (function () {
+      if (location.protocol === 'file:') {
+        location.replace('http://localhost:3000/admin/login');
+        return;
       }
-    });
+
+      if (NovaAPI.getAdminToken()) {
+        NovaAPI.adminMe()
+          .then(({ data }) => { if (data && data.admin) location.replace('/admin/dashboard'); })
+          .catch(() => NovaAPI.setAdminToken(null));
+      }
+
+      const form = document.getElementById('adminLoginForm');
+      const alertEl = document.getElementById('alert');
+      const btn = document.getElementById('submitBtn');
+      const showAlert = (type, msg) => { alertEl.innerHTML = `<div class="alert ${type}">${msg}</div>`; };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertEl.innerHTML = '';
+        const username = form.username.value.trim();
+        const password = form.password.value;
+        if (!username || !password) return showAlert('error', 'Enter your credentials.');
+        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Authenticating…';
+        try {
+          const { data } = await NovaAPI.adminLogin({ username, password });
+          NovaAPI.setAdminToken(data.token);
+          NovaToast.success('Signed in. Welcome back.');
+          setTimeout(() => location.replace('/admin/dashboard'), 200);
+        } catch (err) {
+          showAlert('error', err.message || 'Sign-in failed');
+          btn.disabled = false; btn.textContent = 'Sign in';
+        }
+      });
+    })();
   </script>
 </body>
 </html>

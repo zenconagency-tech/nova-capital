@@ -18,11 +18,19 @@
     const token = opts.admin ? getAdminToken() : (opts.token !== undefined ? opts.token : getToken());
     if (token) headers.Authorization = `Bearer ${token}`;
 
-    const res = await fetch(path, {
-      method, headers,
-      body: body ? JSON.stringify(body) : undefined,
-      credentials: 'include',
-    });
+    let res;
+    try {
+      res = await fetch(path, {
+        method, headers,
+        body: body ? JSON.stringify(body) : undefined,
+        credentials: 'include',
+      });
+    } catch (e) {
+      const err = new Error('Cannot reach the server. Open the app from its website URL (not a local file) and try again.');
+      err.status = 0;
+      err.cause = e;
+      throw err;
+    }
 
     let data = null;
     const isJson = (res.headers.get('content-type') || '').includes('application/json');
