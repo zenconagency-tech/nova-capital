@@ -68,19 +68,15 @@
 
   const refreshHeroBalance = async () => {
     if (!heroBalance.value) return;
-    if (!NovaAPI.getToken()) {
-      signedOutBalance();
-      return;
-    }
     try {
       const { data: { summary = {} } } = await NovaAPI.portfolio();
-      const equity = Number(summary.equity);
+      const balance = Number(summary.cash);
       const pnl = Number(summary.pnl) || 0;
       const pnlPct = Number(summary.pnl_pct) || 0;
-      if (!Number.isFinite(equity)) return;
+      if (!Number.isFinite(balance)) return;
       const pnlText = `${pnl < 0 ? '-' : '+'}${NovaFormat.price(Math.abs(pnl))}`;
-      heroBalance.label.textContent = 'Portfolio equity';
-      heroBalance.value.textContent = NovaFormat.price(equity);
+      heroBalance.label.textContent = 'Account balance';
+      heroBalance.value.textContent = NovaFormat.price(balance);
       heroBalance.delta.textContent = `Open P&L ${NovaFormat.pct(pnlPct)} · ${pnlText}`;
       heroBalance.delta.className = 'delta' + (pnl >= 0 ? '' : ' down');
       if (heroBalance.footNote) heroBalance.footNote.textContent = 'Portfolio updates live';

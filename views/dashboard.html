@@ -456,6 +456,10 @@
                 <label for="pTier">Account tier</label>
                 <input id="pTier" class="input" type="text" disabled />
               </div>
+              <div class="form-group">
+                <label for="pBalance">Account balance</label>
+                <input id="pBalance" class="input" type="text" disabled />
+              </div>
               <button class="btn btn-primary" type="submit">Save changes</button>
             </form>
           </div>
@@ -574,6 +578,7 @@
         document.getElementById('pFullName').value = user.full_name || '';
         document.getElementById('pEmail').value = user.email;
         document.getElementById('pTier').value = (user.account_tier || 'free').toUpperCase();
+        document.getElementById('pBalance').value = NovaFormat.price(user.balance);
         return user;
       } catch (e) {
         if (e.status === 401) { NovaAPI.setToken(null); location.replace('/login'); }

@@ -307,8 +307,13 @@
       $('#roi180').value = roi['180'] || '';
       $('#roi365').value = roi['365'] || '';
     } catch (e) {
-      if (e.status === 401) { NovaAPI.setAdminToken(null); location.replace('/admin/login.html'); }
-      NovaToast.error(e.message);
+      if (e.status === 401) { NovaAPI.setAdminToken(null); location.replace('/admin/login.html'); return; }
+      const message = e.message || '';
+      if (/deposits/i.test(message) && /schema cache|does not exist|could not find/i.test(message)) {
+        list.innerHTML = `<div class="row body"><div style="grid-column: 1 / -1;" class="text-dim center" style="padding:24px;">Deposits table is missing. Run <code>src/db/fix-deposits.sql</code> in the Supabase SQL editor.</div></div>`;
+        return;
+      }
+      NovaToast.error(message);
     }
   };
 
