@@ -347,22 +347,8 @@ body.admin-body {
 .user-detail .v { color: var(--text-0); font-weight: 600; font-size: 13.5px; margin-top: 2px; word-break: break-all; }
 @media (max-width: 760px) { .user-detail { grid-template-columns: 1fr; } }
 
-/* ===========================  Modal  =========================== */
-.modal-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(6px);
-  display: none; align-items: center; justify-content: center;
-  z-index: 200; padding: 20px;
-}
-.modal-backdrop.open { display: flex; }
-.modal {
-  background: var(--bg-2); border: 1px solid var(--border-strong);
-  border-radius: var(--radius-xl); padding: 28px;
-  max-width: 540px; width: 100%; box-shadow: var(--shadow-2);
-  max-height: 90vh; overflow-y: auto;
-}
-.modal h3 { margin: 0 0 8px; color: var(--text-0); }
-.modal p.help { color: var(--text-3); font-size: 13px; margin: 0 0 16px; }
+/* ===========================  Modal  ===========================
+   Base modal styles live in styles.css (shared with user dashboard). */
 
 /* Form helpers */
 .form-group { margin-bottom: 14px; }

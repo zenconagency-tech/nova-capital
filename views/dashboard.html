@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=5" />
+  <link rel="stylesheet" href="/css/styles.css?v=6" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300D4FF'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Inter,sans-serif' font-size='18' font-weight='800' fill='%230A0B0E' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
   <style>
     .dash-tabs {
@@ -90,7 +90,9 @@
       background: var(--bg-1); border: 1px solid var(--border);
       border-radius: 14px; padding: 20px;
       display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s;
     }
+    .plan-card:active { transform: translateY(1px); }
     .plan-card .plan-name { font-size: 16px; font-weight: 700; color: var(--text-0); margin: 0; }
     .plan-card .plan-range { color: var(--text-3); font-size: 13px; }
     .plan-card .plan-roi { margin: 4px 0; }
@@ -939,9 +941,9 @@
           container.innerHTML = `<div class="text-dim center" style="padding:24px;">No investment plans available.</div>`;
           return;
         }
-        container.innerHTML = plans.map((p) => {
+        container.innerHTML = plans.map((p, i) => {
           const features = Array.isArray(p.features) ? p.features : [];
-          return `<div class="plan-card" data-plan='${JSON.stringify(p).replace(/'/g, "&#39;")}'>
+          return `<div class="plan-card" data-idx="${i}">
             <h4 class="plan-name">${escapeHtml(p.name)}</h4>
             <div class="plan-range">$${Number(p.min_amount).toLocaleString()}${p.max_amount ? ' – $' + Number(p.max_amount).toLocaleString() : '+'}</div>
             <div class="plan-roi"><span class="roi-pct">${p.daily_roi}%</span><span class="roi-lbl">Daily ROI</span></div>
@@ -949,13 +951,14 @@
             <ul class="plan-features">
               ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
             </ul>
-            <button class="btn btn-primary btn-block plan-invest-btn">Invest Now</button>
+            <button class="btn btn-primary btn-block plan-invest-btn" type="button">Invest Now</button>
           </div>`;
         }).join('');
-        container.querySelectorAll('.plan-invest-btn').forEach((btn, i) => {
-          btn.addEventListener('click', () => {
-            const plan = plans[i];
-            openInvestModal('Investment Plan — ' + plan.name, plan.min_amount, plan.max_amount, plan.id);
+        container.querySelectorAll('.plan-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const plan = plans[Number(card.dataset.idx)];
+            if (!plan) return;
+            openInvestModal('Investment Plan — ' + plan.name, plan.min_amount, plan.max_amount, plan.id, plan.duration_days);
           });
         });
       } catch (e) {
@@ -985,7 +988,7 @@
       return Number(cachedRoiRates[String(days)]) || 5;
     };
 
-    const openInvestModal = (assetLabel, minAmount, maxAmount, planId) => {
+    const openInvestModal = (assetLabel, minAmount, maxAmount, planId, durationDays) => {
       if (!investModal) {
         investModalBackdrop = document.createElement('div');
         investModalBackdrop.className = 'modal-backdrop';
@@ -1032,6 +1035,10 @@
       const amountInput = investModal.querySelector('#invAmount');
       const durationSelect = investModal.querySelector('#invDuration');
       const returnDisplay = investModal.querySelector('#invExpectedReturn');
+
+      if (durationDays && durationSelect.querySelector(`option[value="${Number(durationDays)}"]`)) {
+        durationSelect.value = String(Number(durationDays));
+      }
 
       const calcReturn = async () => {
         const amt = Number(amountInput.value) || 0;

@@ -698,6 +698,23 @@ body.has-ticker { padding-top: var(--nav-height); }
 .input::placeholder { color: var(--text-4); }
 .input.is-invalid { border-color: var(--loss); }
 .field-error { color: var(--loss); font-size: 12px; }
+/* Modal (shared: dashboard invest modal, markets, admin) */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--bg-2); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl); padding: 28px;
+  max-width: 540px; width: 100%; box-shadow: var(--shadow-2);
+  max-height: 90vh; overflow-y: auto;
+}
+.modal h3 { margin: 0 0 8px; color: var(--text-0); }
+.modal p.help { color: var(--text-3); font-size: 13px; margin: 0 0 16px; }
+
 .form-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 18px; }
 .form-row label { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; cursor: pointer; }
 .form-row a { color: var(--accent); font-size: 13px; }
